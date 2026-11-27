@@ -1,10 +1,7 @@
 create_map <- function(bdl) {
   ## Montreal
   # download boundary from Stats Can
-  land <- download_shp(
-    'https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpr_000b21a_e.zip',
-    'input/land.zip'
-  ) |>
+  land <- st_read(file.path("/vsizip", 'input/lpr_000b21a_e.zip')) |>
     filter(PRNAME == "Quebec / Québec") |>
     st_transform(4326) |>
     st_union()
@@ -40,12 +37,24 @@ create_map <- function(bdl) {
   bba <- st_bbox(parks)
 
   mtl <- ggplot() +
-    geom_sf(fill = '#cdcb96', colour = NA, data = land) +
+    geom_sf(fill = '#bab93a', colour = NA, data = land) +
     geom_sf(aes(colour = formality), size = 4, data = df_spatial) +
+
     coord_sf(
       xlim = c(bbi['xmin'] - 0.1, bbi['xmax'] + 0.3),
       ylim = c(bbi['ymin'] - 0.1, bbi['ymax'] + 0.2),
-      expand = FALSE
+      expand = FALSE,
+      crs = 4326
+    ) +
+    annotate(
+      "rect",
+      xmin = bba['xmin'],
+      ymin = bba['ymin'],
+      xmax = bba['xmax'],
+      ymax = bba['ymax'],
+      fill = NA,
+      colour = "black",
+      linewidth = 1
     ) +
     scale_colour_manual(values = c("#b7620f", "#707178")) +
     labs(colour = "") +
@@ -68,16 +77,16 @@ create_map <- function(bdl) {
   trails <- rbind(l_trails, s_trails, quadrats)
 
   park <- ggplot() +
-    geom_sf(fill = '#cdcb96', colour = NA, data = land) +
+    geom_sf(fill = '#bab93a', colour = NA, data = land) +
     geom_sf(data = parks, fill = '#5a5a2e', colour = NA) +
-    geom_sf(data = trails, aes(colour = type)) +
+    geom_sf(data = trails, aes(colour = type), linewidth = 1) +
     coord_sf(
       xlim = c(bba['xmin'], bba['xmax']),
       ylim = c(bba['ymin'], bba['ymax']),
       expand = FALSE
     ) +
     labs(colour = "") +
-    scale_colour_manual(values = c('#ddccf5', '#8493d2', '#b998e5')) +
+    scale_colour_manual(values = c('#dbcbf3', '#8493d2', '#3d3558')) +
     theme_void() +
     theme(
       panel.background = element_rect(fill = '#90a1db'),
@@ -99,6 +108,18 @@ create_map <- function(bdl) {
       y = 0.55,
       width = 0.35,
       height = 0.35
+    ) +
+    draw_line(
+      x = c(0.452, 0.03),
+      y = c(0.450, 0.585),
+      colour = 'black',
+      linewidth = 1
+    ) +
+    draw_line(
+      x = c(0.5045, 0.3785),
+      y = c(0.4935, 0.866),
+      colour = 'black',
+      linewidth = 1
     )
 
   ggsave(
