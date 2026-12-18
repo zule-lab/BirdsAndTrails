@@ -23,6 +23,7 @@ library(broom.helpers)
 library(broom.mixed)
 
 library(cowplot)
+library(patchwork)
 
 library(sf)
 library(osmdata)
