@@ -5,7 +5,7 @@ format:
     embed-resources: true
   docx:
     fig-width: 12
-    fig-height: 14
+    fig-height: 10
 ---
 
 Chloe A. Cull, Mackenzie Guest, Isabella C. Richmond, Ana Morales, Carly D. Ziter, Barbara Frei
@@ -54,7 +54,6 @@ modelsummary(list("Species Richness" = SR_dist_model, "Shannon Diversity" = shan
                            "t-statistic" =  "{signif(statistic, 2)}", 
                            "p-value" = "{signif(p.value, 1)}"),
              conf_level = .95,
-             gof_map = c("adj.r.squared", "adj.r.squared"),
              coef_rename = c("forminformal" = "Informal",
                              "distancefar" = "Far from trail"))
 
@@ -74,28 +73,38 @@ d <- ggplot(data = sr, aes(x = dist, y = val)) +
 	geom_boxplot(outlier.shape = NA) + 
 	geom_jitter() + 
 	labs(x = "", y = "Species Richness") + 
-	theme_classic()
+	theme_classic() + 
+	theme(axis.text = element_text(size = 12, colour = "black"),
+					axis.title = element_text(size = 13, colour = "black"))
 
 m <- ggplot(data = sr, aes(x = form, y = val)) + 
 	geom_boxplot(outlier.shape = NA) + 
 	geom_jitter() + 
 	labs(x = "", y = "Species Richness") + 
-	theme_classic()
+	theme_classic() + 
+	theme(axis.text = element_text(size = 12, colour = "black"),
+					axis.title = element_text(size = 13, colour = "black"))
 
 
 d_sh <- ggplot(data = sh, aes(x = dist, y = val)) + 
 	geom_boxplot(outlier.shape = NA) + 
 	geom_jitter() + 
 	labs(x = "", y = "Shannon") + 
-	theme_classic()
+	theme_classic() + 
+	theme(axis.text = element_text(size = 12, colour = "black"),
+					axis.title = element_text(size = 13, colour = "black"))
 
 m_sh <- ggplot(data = sh, aes(x = form, y = val)) + 
 	geom_boxplot(outlier.shape = NA) + 
 	geom_jitter() + 
 	labs(x = "", y = "Shannon") + 
-	theme_classic()
+	theme_classic() + 
+	theme(axis.text = element_text(size = 12, colour = "black"),
+					axis.title = element_text(size = 13, colour = "black"))
 
-(d | m) / (d_sh | m_sh) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+(d | m) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+
+(d_sh | m_sh) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
 
 ```
 
@@ -121,9 +130,8 @@ modelsummary(list("Species Richness" = SR_veg_model, "Shannon Diversity" = shan_
                            "t-statistic" =  "{signif(statistic, 2)}", 
                            "p-value" = "{signif(p.value, 1)}"),
              conf_level = .95,
-             gof_map = c("adj.r.squared", "adj.r.squared"),
-             coef_rename = c("stem_dens" = "Stem Density",
-                             "stem_dens:distancefar" = "Stem density : Far from trail"))
+             coef_rename = c("stem_dens" = "Shrub Stem Density",
+                             "stem_dens:distancefar" = "Shrub Stem density : Far from trail"))
 
 
 ```
@@ -133,17 +141,18 @@ modelsummary(list("Species Richness" = SR_veg_model, "Shannon Diversity" = shan_
 #| warning: false
 #| message: false
 
-stemdens <- interaction_plot(SR_veg_model, 'stem_dens', x = stem_dens, y = SR, dat = full_data, xlab = 'Stem Density (stems/m2)', ylab = 'Species Richness')
+stemdens <- interaction_plot(SR_veg_model, 'stem_dens', x = stem_dens, y = SR, dat = full_data, xlab = bquote('Shrub Stem Density' ~(stems/m^2)), ylab = 'Species Richness')
 
-stemdens_dist <- interaction_plot(SR_veg_model, c('stem_dens', 'distance'), colour = distance, x = stem_dens, y = SR, dat = full_data, xlab = 'Stem Density (stems/m2)', ylab = 'Species Richness')
+stemdens_dist <- interaction_plot(SR_veg_model, c('stem_dens', 'distance'), colour = distance, x = stem_dens, y = SR, dat = full_data, xlab = bquote('Shrub Stem Density' ~(stems/m^2)), ylab = 'Species Richness')
 
-stemdens_s <- interaction_plot(shan_veg_model, 'stem_dens', x = stem_dens, y = Shan, dat = full_data, xlab = 'Stem Density (stems/m2)', ylab = 'Shannon Diversity')
+stemdens_s <- interaction_plot(shan_veg_model, 'stem_dens', x = stem_dens, y = Shan, dat = full_data, xlab = bquote('Shrub Stem Density' ~(stems/m^2)), ylab = 'Shannon Diversity')
 
-stemdens_dist_s <- interaction_plot(shan_veg_model, c('stem_dens', 'distance'), colour = distance, x = stem_dens, y = Shan, dat = full_data, xlab = 'Stem Density (stems/m2)', ylab = 'Shannon Diversity')
+stemdens_dist_s <- interaction_plot(shan_veg_model, c('stem_dens', 'distance'), colour = distance, x = stem_dens, y = Shan, dat = full_data, xlab = bquote('Shrub Stem Density' ~(stems/m^2)), ylab = 'Shannon Diversity')
 
 
-(stemdens_s | stemdens_dist_s) / (stemdens | stemdens_dist) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+(stemdens_s | stemdens_dist_s) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
 
+(stemdens | stemdens_dist) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
 
 ```
 
@@ -162,9 +171,8 @@ modelsummary(list("Species Richness" = SR_basal_model, "Shannon Diversity" = sha
                            "t-statistic" =  "{signif(statistic, 2)}", 
                            "p-value" = "{signif(p.value, 1)}"),
              conf_level = .95,
-             gof_map = c("adj.r.squared", "adj.r.squared"),
-             coef_rename = c("basal" = "Basal Area",
-                             "basal:distancefar" = "Basal area : Far from trail"))
+             coef_rename = c("basal" = "Shrub Basal Area",
+                             "basal:distancefar" = "Shrub Basal area : Far from trail"))
 
 
 ```
@@ -174,16 +182,18 @@ modelsummary(list("Species Richness" = SR_basal_model, "Shannon Diversity" = sha
 #| warning: false
 #| message: false
 
-basal <- interaction_plot(SR_basal_model, 'basal', x = basal, y = SR, dat = full_data, xlab = 'Basal Area(m2/ha)', ylab = 'Species Richness')
+basal <- interaction_plot(SR_basal_model, 'basal', x = basal, y = SR, dat = full_data, xlab = bquote('Shrub Basal Area' ~(m^2/ha)), ylab = 'Species Richness')
 
-basal_dist <- interaction_plot(SR_basal_model, c('basal', 'distance'), colour = distance, x = basal, y = SR, dat = full_data, xlab = 'Basal Area (m2/ha)', ylab = 'Species Richness')
+basal_dist <- interaction_plot(SR_basal_model, c('basal', 'distance'), colour = distance, x = basal, y = SR, dat = full_data, xlab = bquote('Shrub Basal Area' ~(m^2/ha)), ylab = 'Species Richness')
 
-basal_s <- interaction_plot(shan_basal_model, 'basal', x = basal, y = Shan, dat = full_data, xlab = 'Basal Area (m2/ha)', ylab = 'Shannon Diversity')
+basal_s <- interaction_plot(shan_basal_model, 'basal', x = basal, y = Shan, dat = full_data, xlab = bquote('Shrub Basal Area' ~(m^2/ha)), ylab = 'Shannon Diversity')
 
-basal_dist_s <- interaction_plot(shan_basal_model, c('basal', 'distance'), colour = distance, x = basal, y = Shan, dat = full_data, xlab = 'Basal Area (m2/ha)', ylab = 'Shannon Diversity')
+basal_dist_s <- interaction_plot(shan_basal_model, c('basal', 'distance'), colour = distance, x = basal, y = Shan, dat = full_data, xlab = bquote('Shrub Basal Area' ~(m^2/ha)), ylab = 'Shannon Diversity')
 
 
-(basal_s | basal_dist_s) / (basal | basal_dist) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+(basal_s | basal_dist_s) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+
+(basal | basal_dist)  + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
 
 
 ```
@@ -208,7 +218,6 @@ modelsummary(list("Species Richness" = SR_act_model, "Shannon Diversity" = shan_
                            "t-statistic" =  "{signif(statistic, 2)}", 
                            "p-value" = "{signif(p.value, 1)}"),
              conf_level = .95,
-             gof_map = c("adj.r.squared", "adj.r.squared"),
              coef_rename = c("avg_activity" = "Human Activity",
                              "avg_activity:distancefar" = "Human activity : Far from trail"))
 
@@ -228,9 +237,42 @@ act_s <- interaction_plot(shan_act_model, 'avg_activity', x = avg_activity, y = 
 act_dist_s <- interaction_plot(shan_act_model, c('avg_activity', 'distance'), colour = distance, x = avg_activity, y = Shan, dat = full_data, xlab = 'Human Activity (mean number of people/hr)', ylab = 'Shannon Diversity')
 
 
-(act_s | act_dist_s) / (act | act_dist) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+(act_s | act_dist_s) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+
+(act | act_dist) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
 ```
 
+
+```{r}
+#| label: sr-act-plot-ls
+#| warning: false
+#| message: false
+
+
+act_s <- plot_predictions(shan_act_model, condition = 'avg_activity') +
+    geom_point(
+      aes(x = avg_activity, y = Shan, colour = trailsize),
+      data = full_data
+    ) +
+    labs(x = 'Human Activity (mean number of people/hr)', y = "Shannon Diversity", colour = "", fill = "") +
+    scale_colour_manual(
+      values = c('#dbcbf3', '#8493d2'),
+      labels = c("Large Trail", "Small trail")
+    ) +
+    theme_classic() +
+    theme(
+      axis.text = element_text(size = 13, colour = "black"),
+      axis.title = element_text(size = 14, colour = "black"),
+      legend.text = element_text(size = 12, colour = "black"),
+      legend.position = "right"
+    )
+
+act_dist_s <- interaction_plot(shan_act_model, c('avg_activity', 'distance'), colour = distance, x = avg_activity, y = Shan, dat = full_data, xlab = 'Human Activity (mean number of people/hr)', ylab = 'Shannon Diversity')
+
+
+(act_s | act_dist_s) + plot_annotation(tag_levels = 'a') + plot_layout(guides = 'collect')
+
+```
 
 # Ordination 
 

@@ -52,9 +52,19 @@ calc_full_data <- function(bird_div, quadrats_raw, activity_raw) {
     pivot_wider(names_from = div, values_from = val)
 
   full <- inner_join(activity, dens) %>%
-    full_join(., bird_wide, by = join_by(Trail_ID == site, distance == dist))
+    full_join(., bird_wide, by = join_by(Trail_ID == site, distance == dist)) |>
+    mutate(
+      trailsize = case_when(
+        str_detect(Trail_ID, "L1") == T ~ 'large',
+        str_detect(Trail_ID, "L2") == T ~ 'large',
+        str_detect(Trail_ID, "S1") == T ~ 'small',
+        str_detect(Trail_ID, "S2") == T ~ 'small'
+      )
+    )
 
   write.csv(full, 'output/full_data.csv')
+
+  return(full)
 }
 
 
