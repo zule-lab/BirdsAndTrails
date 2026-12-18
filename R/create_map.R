@@ -37,7 +37,7 @@ create_map <- function(bdl) {
   bba <- st_bbox(parks)
 
   mtl <- ggplot() +
-    geom_sf(fill = '#bab93a', colour = NA, data = land) +
+    geom_sf(fill = '#A3BC9C', colour = NA, data = land) +
     geom_sf(aes(colour = formality), size = 4, data = df_spatial) +
 
     coord_sf(
@@ -60,9 +60,9 @@ create_map <- function(bdl) {
     labs(colour = "") +
     theme_void() +
     theme(
-      panel.background = element_rect(fill = '#90a1db'),
+      panel.background = element_rect(fill = '#60a4a4'),
       legend.key = element_rect(fill = NA),
-      legend.position = c(0.9, 0.1),
+      legend.position = c(0.1, 0.95),
       legend.text = element_text(size = 12)
     ) +
     annotation_scale(location = 'br', style = 'ticks')
@@ -77,8 +77,8 @@ create_map <- function(bdl) {
   trails <- rbind(l_trails, s_trails, quadrats)
 
   park <- ggplot() +
-    geom_sf(fill = '#bab93a', colour = NA, data = land) +
-    geom_sf(data = parks, fill = '#5a5a2e', colour = NA) +
+    geom_sf(fill = '#A3BC9C', colour = NA, data = land) +
+    geom_sf(data = parks, fill = '#607959', colour = NA) +
     geom_sf(data = trails, aes(colour = type), linewidth = 1) +
     coord_sf(
       xlim = c(bba['xmin'], bba['xmax']),
@@ -89,9 +89,10 @@ create_map <- function(bdl) {
     scale_colour_manual(values = c('#dbcbf3', '#8493d2', '#3d3558')) +
     theme_void() +
     theme(
-      panel.background = element_rect(fill = '#90a1db'),
+      panel.background = element_rect(fill = '#60a4a4'),
       legend.key = element_rect(fill = NA),
-      legend.position = c(0.8, 0.2),
+      legend.position = c(0.9, 0.1),
+      legend.text = element_text(size = 12),
       panel.border = element_rect(color = "black", fill = NA, linewidth = 2)
     ) +
     annotation_scale(location = 'br', style = 'ticks')
@@ -106,8 +107,8 @@ create_map <- function(bdl) {
       },
       x = 0.03,
       y = 0.55,
-      width = 0.35,
-      height = 0.35
+      width = 0.5,
+      height = 0.5
     ) +
     draw_line(
       x = c(0.452, 0.03),
@@ -122,9 +123,34 @@ create_map <- function(bdl) {
       linewidth = 1
     )
 
+  t <- plot_grid(
+    mtl,
+    NULL,
+    NULL,
+    park,
+    ncol = 2,
+    rel_heights = c(1, 1.5),
+    rel_widths = c(1, 1.5),
+    labels = c('a)', '', '', 'b)'),
+    hjust = c(-0.5, -0.5),
+    vjust = c(4.5, 5.5)
+  ) +
+    draw_line(
+      x = c(0.18, 0.401),
+      y = c(0.78, 0.06),
+      colour = 'black',
+      linewidth = 0.9
+    ) +
+    draw_line(
+      x = c(0.202, 1),
+      y = c(0.797, 0.54),
+      colour = 'black',
+      linewidth = 0.9
+    )
+
   ggsave(
     'graphics/map.png',
-    full,
+    t,
     width = 12,
     height = 14,
     units = 'in',
